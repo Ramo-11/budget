@@ -1,4 +1,6 @@
 .home-skeleton { display: grid; gap: var(--space-4); }
+html:not(.has-budget-data) #homeRoot > .home-skeleton,
+html.has-budget-data #homeRoot > .welcome { display: none; }
 .home { display: grid; gap: var(--space-5); }
 .home-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-3); }
 .home-greeting { margin: 0; font-size: var(--text-sm); font-weight: 500; color: var(--text-muted); }

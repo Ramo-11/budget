@@ -3,7 +3,7 @@
 // stale-while-revalidate for same-origin GETs so the app works fully offline
 // and updates in the background. Bump CACHE_VERSION to force a refresh.
 
-const CACHE_VERSION = 'sahab-budget-v9';
+const CACHE_VERSION = 'sahab-budget-v10';
 const SHELL = [
     'about.html',
     'analytics.html',

@@ -5,14 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#f6f7f9" media="(prefers-color-scheme: light)" />
   <meta name="theme-color" content="#0b0c0f" media="(prefers-color-scheme: dark)" />
-  <meta name="description" content="See how you are doing this month: what is left to spend, where your money went, and what needs attention." />
+  <meta name="description" content="A private budget tracker that runs in your browser. Import your bank file, see where your money goes each month, and set budgets and savings goals. No account, nothing uploaded." />
   <link rel="manifest" href="manifest.webmanifest" />
   <link rel="apple-touch-icon" href="images/apple-touch-icon.png" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-title" content="Budget" />
-  <title>Home | Sahab Budget</title>
-  <script>(function(){try{var p=localStorage.getItem('sahabBudget_theme')||'system';var d=p==='dark'||(p==='system'&&window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches);document.documentElement.setAttribute('data-theme',d?'dark':'light');var a=JSON.parse(localStorage.getItem('sahabBudget_hideAmounts')||'false');if(a)document.documentElement.classList.add('hide-amounts');}catch(e){}})();</script>
+  <title>Sahab Budget: private budget tracker in your browser</title>
+  <script>(function(){try{var p=localStorage.getItem('sahabBudget_theme')||'system';var d=p==='dark'||(p==='system'&&window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches);document.documentElement.setAttribute('data-theme',d?'dark':'light');var a=JSON.parse(localStorage.getItem('sahabBudget_hideAmounts')||'false');if(a)document.documentElement.classList.add('hide-amounts');if(localStorage.getItem('sahabBudget_accounts')||localStorage.getItem('sahabBudget_data'))document.documentElement.classList.add('has-budget-data');}catch(e){}})();</script>
   <link rel="icon" href="images/logo.png" type="image/png" />
   <link rel="stylesheet" href="css/fonts.css" />
   <link rel="stylesheet" href="css/theme.css" />
@@ -28,7 +28,29 @@
   <div id="appShell"></div>
   <main id="main" class="page" tabindex="-1">
     <div id="homeRoot" aria-live="polite" aria-busy="true">
-      <h1 class="visually-hidden">Home</h1>
+      <div class="welcome">
+        <div class="welcome-hero">
+          <h1>See where your money goes.</h1>
+          <p>Your data never leaves this device.</p>
+        </div>
+        <div class="welcome-actions">
+          <button type="button" class="btn btn-primary btn-lg" data-action="import">Import a bank file</button>
+          <div class="welcome-quiet">
+            <button type="button" class="btn btn-ghost" data-action="sample">Try with sample data</button>
+            <button type="button" class="btn btn-ghost" data-action="add">Add a transaction by hand</button>
+          </div>
+        </div>
+        <section aria-labelledby="howTitle">
+          <h2 class="section-title" id="howTitle">How it works</h2>
+          <ol class="steps">
+            <li><span class="step-num" aria-hidden="true">1</span><span>Download a CSV from your bank</span></li>
+            <li><span class="step-num" aria-hidden="true">2</span><span>Import it here</span></li>
+            <li><span class="step-num" aria-hidden="true">3</span><span>See your month</span></li>
+          </ol>
+        </section>
+        <p class="welcome-privacy"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/></svg><span>No account, no upload. Everything stays in this browser.</span></p>
+        <noscript><p>Sahab Budget needs JavaScript turned on. <a href="about.html">Read how it works</a>.</p></noscript>
+      </div>
       <div class="home-skeleton" role="status" aria-label="Loading your month">
         <div class="skeleton" style="height:32px;width:220px"></div>
         <div class="skeleton" style="height:200px"></div>
